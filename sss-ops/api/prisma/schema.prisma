@@ -1,0 +1,367 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  DIRECTOR
+  ENGINEER
+  ACCOUNTS
+}
+enum QuotationStatus {
+  QUOTED
+  NEGOTIATING
+  AWARDED
+  LOST
+}
+enum ProjectStatus {
+  ACTIVE
+  ON_HOLD
+  COMPLETED
+}
+enum ApprovalStatus {
+  NOT_STARTED
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+enum MaterialCategory {
+  RAILS
+  SLEEPERS
+  FASTENINGS
+  OHE
+  SIGNALLING
+  OTHER
+}
+enum PoStatus {
+  DRAFT
+  ISSUED
+  PARTIAL
+  DELIVERED
+  CANCELLED
+}
+enum ExpenseStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+enum Party {
+  COMPANY
+  PROMOTER
+}
+enum PromoterTag {
+  SALARY
+  LOAN
+  REIMBURSEMENT
+}
+enum Direction {
+  IN
+  OUT
+}
+enum ComplianceType {
+  GSTR1
+  GSTR3B
+  TDS
+  ROC
+  UDYAM
+  BANK
+  OTHER
+}
+enum Recurrence {
+  NONE
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+  refreshTokens RefreshToken[]
+  pushTokens   PushToken[]
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  tokenHash String   @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model PushToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  token     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id       String   @id @default(cuid())
+  userId   String?
+  entity   String
+  entityId String
+  action   String
+  before   Json?
+  after    Json?
+  at       DateTime @default(now())
+  @@index([entity, entityId])
+}
+
+model Quotation {
+  id          String          @id @default(cuid())
+  refNo       String          @unique
+  client      String
+  scope       String
+  value       Decimal         @db.Decimal(14, 2)
+  gstRate     Decimal         @db.Decimal(5, 2) @default(18)
+  issuedOn    DateTime        @default(now())
+  validUntil  DateTime
+  status      QuotationStatus @default(QUOTED)
+  notes       String?
+  project     Project?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  deletedAt   DateTime?
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  code        String        @unique
+  name        String
+  client      String
+  location    String?
+  value       Decimal       @db.Decimal(14, 2)
+  gstRate     Decimal       @db.Decimal(5, 2) @default(18)
+  status      ProjectStatus @default(ACTIVE)
+  startDate   DateTime?
+  quotationId String?       @unique
+  quotation   Quotation?    @relation(fields: [quotationId], references: [id])
+  milestones  Milestone[]
+  approvals   Approval[]
+  purchaseOrders PurchaseOrder[]
+  siteReports SiteReport[]
+  expenses    Expense[]
+  documents   Document[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+}
+
+model Milestone {
+  id         String    @id @default(cuid())
+  projectId  String
+  project    Project   @relation(fields: [projectId], references: [id])
+  seq        Int
+  name       String
+  percent    Decimal   @db.Decimal(5, 2)
+  amount     Decimal   @db.Decimal(14, 2)
+  gst        Decimal   @db.Decimal(14, 2)
+  invoiced   Decimal   @db.Decimal(14, 2) @default(0)
+  received   Decimal   @db.Decimal(14, 2) @default(0)
+  invoices   Invoice[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+}
+
+model Invoice {
+  id          String    @id @default(cuid())
+  number      String    @unique
+  milestoneId String
+  milestone   Milestone @relation(fields: [milestoneId], references: [id])
+  date        DateTime  @default(now())
+  amount      Decimal   @db.Decimal(14, 2)
+  gst         Decimal   @db.Decimal(14, 2)
+  total       Decimal   @db.Decimal(14, 2)
+  createdAt   DateTime  @default(now())
+  deletedAt   DateTime?
+}
+
+model Approval {
+  id          String         @id @default(cuid())
+  projectId   String
+  project     Project        @relation(fields: [projectId], references: [id])
+  authority   String
+  stage       String
+  seq         Int            @default(0)
+  status      ApprovalStatus @default(NOT_STARTED)
+  submittedOn DateTime?
+  dueDate     DateTime?
+  approvedOn  DateTime?
+  remarks     String?
+  documents   Document[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  deletedAt   DateTime?
+}
+
+model Vendor {
+  id           String   @id @default(cuid())
+  name         String
+  gstin        String?
+  phone        String?
+  email        String?
+  panEnc       String?
+  bankAccountEnc String?
+  ifsc         String?
+  purchaseOrders PurchaseOrder[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+}
+
+model PurchaseOrder {
+  id          String    @id @default(cuid())
+  poNo        String    @unique
+  vendorId    String
+  vendor      Vendor    @relation(fields: [vendorId], references: [id])
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id])
+  date        DateTime  @default(now())
+  status      PoStatus  @default(DRAFT)
+  advancePaid Decimal   @db.Decimal(14, 2) @default(0)
+  expectedOn  DateTime?
+  items       PoItem[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+}
+
+model PoItem {
+  id           String           @id @default(cuid())
+  poId         String
+  po           PurchaseOrder    @relation(fields: [poId], references: [id])
+  category     MaterialCategory
+  description  String
+  unit         String
+  qtyOrdered   Decimal          @db.Decimal(14, 3)
+  qtyDelivered Decimal          @db.Decimal(14, 3) @default(0)
+  rate         Decimal          @db.Decimal(14, 2)
+  deletedAt    DateTime?
+}
+
+model SiteReport {
+  id         String      @id @default(cuid())
+  clientId   String      @unique
+  projectId  String
+  project    Project     @relation(fields: [projectId], references: [id])
+  date       DateTime
+  work       Json
+  manpower   Int
+  issues     String?
+  lat        Float?
+  lng        Float?
+  createdById String?
+  photos     SitePhoto[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  deletedAt  DateTime?
+}
+
+model SitePhoto {
+  id        String     @id @default(cuid())
+  reportId  String
+  report    SiteReport @relation(fields: [reportId], references: [id])
+  fileKey   String
+  lat       Float?
+  lng       Float?
+  takenAt   DateTime?
+  deletedAt DateTime?
+}
+
+model Promoter {
+  id             String   @id @default(cuid())
+  name           String
+  panEnc         String?
+  aadhaarEnc     String?
+  bankAccountEnc String?
+  expenses       Expense[]
+  ledger         LedgerEntry[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  deletedAt      DateTime?
+}
+
+model Expense {
+  id          String        @id @default(cuid())
+  date        DateTime
+  amount      Decimal       @db.Decimal(14, 2)
+  category    String
+  description String?
+  receiptKey  String?
+  projectId   String?
+  project     Project?      @relation(fields: [projectId], references: [id])
+  party       Party         @default(COMPANY)
+  promoterId  String?
+  promoter    Promoter?     @relation(fields: [promoterId], references: [id])
+  promoterTag PromoterTag?
+  status      ExpenseStatus @default(PENDING)
+  createdById String?
+  approvedById String?
+  approvedAt  DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+}
+
+model LedgerEntry {
+  id          String       @id @default(cuid())
+  date        DateTime
+  direction   Direction
+  amount      Decimal      @db.Decimal(14, 2)
+  party       Party        @default(COMPANY)
+  promoterId  String?
+  promoter    Promoter?    @relation(fields: [promoterId], references: [id])
+  promoterTag PromoterTag?
+  category    String
+  description String?
+  reference   String?
+  expenseId   String?      @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  deletedAt   DateTime?
+}
+
+model ComplianceItem {
+  id         String         @id @default(cuid())
+  type       ComplianceType
+  title      String
+  dueDate    DateTime
+  recurrence Recurrence     @default(NONE)
+  doneOn     DateTime?
+  notes      String?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  deletedAt  DateTime?
+}
+
+model Document {
+  id         String    @id @default(cuid())
+  title      String
+  fileKey    String
+  mime       String?
+  tags       String[]
+  expiresOn  DateTime?
+  projectId  String?
+  project    Project?  @relation(fields: [projectId], references: [id])
+  approvalId String?
+  approval   Approval? @relation(fields: [approvalId], references: [id])
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  deletedAt  DateTime?
+}
