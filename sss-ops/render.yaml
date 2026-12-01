@@ -1,5 +1,5 @@
 # Render Blueprint for SSS Ops (free plan). In Render: New > Blueprint, Blueprint path sss-ops/render.yaml.
-# DATABASE_URL: an external Postgres (e.g. Neon free). Tables go in schema DB_SCHEMA so a database can be shared.
+# DATABASE_URL: shares the website database (sss-db); SSS Ops tables live in schema DB_SCHEMA (ops).
 services:
   - type: web
     name: sss-ops-api
@@ -12,7 +12,8 @@ services:
     healthCheckPath: /health
     envVars:
       - { key: NODE_VERSION, value: "22" }
-      - { key: DATABASE_URL, sync: false }
+      - key: DATABASE_URL
+        fromDatabase: { name: sss-db, property: connectionString }
       - { key: DB_SCHEMA, value: ops }
       - { key: JWT_SECRET, generateValue: true }
       - { key: JWT_REFRESH_SECRET, generateValue: true }
