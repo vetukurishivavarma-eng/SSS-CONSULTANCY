@@ -1,5 +1,5 @@
 #!/bin/sh
-# Local APK build. Needs ANDROID_HOME and a release keystore:
+# Local APK build. Needs JDK 17 (JAVA_HOME), ANDROID_HOME and the release keystore:
 #   SSS_KEYSTORE=/path/sss-ops.keystore SSS_KEYSTORE_PASSWORD=... SSS_KEY_ALIAS=sss-ops sh scripts/build-apk.sh
 set -e
 cd "$(dirname "$0")/.."
