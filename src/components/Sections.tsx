@@ -16,7 +16,7 @@ const H2 = ({ eyebrow, title }: { eyebrow: string; title: string }) => (
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <svg aria-hidden className="absolute inset-0 w-full h-full opacity-[0.07]">
+      <svg aria-hidden className="absolute inset-0 w-full h-full opacity-[0.03]">
         <defs><pattern id="tr" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 12h48M0 36h48M12 0v48M36 0v48" stroke="currentColor" strokeWidth="2" /></pattern></defs>
         <rect width="100%" height="100%" fill="url(#tr)" />
       </svg>
