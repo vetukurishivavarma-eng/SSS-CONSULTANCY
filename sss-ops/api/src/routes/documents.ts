@@ -7,7 +7,7 @@ import { allow } from "../lib/auth.js";
 import { audit } from "../lib/audit.js";
 import { env } from "../lib/env.js";
 import { ah, HttpError, isoDate, notFound } from "../lib/http.js";
-import { fileUrl, putFile } from "../lib/storage.js";
+import { fileUrl, putFile, rawSecret, streamDrive } from "../lib/storage.js";
 import { signShare, verifyShare } from "../domain/documents.js";
 import { daysBetween } from "../domain/money.js";
 
@@ -39,6 +39,15 @@ share.get("/share/:token", ah(async (req, res) => {
   const d = await prisma.document.findFirst({ where: { id, deletedAt: null } });
   if (!d) throw notFound();
   res.redirect(await fileUrl(d.fileKey, 300));
+}));
+
+share.get("/raw/:token", ah(async (req, res) => {
+  const enc = verifyShare(req.params.token, rawSecret());
+  if (!enc) throw new HttpError(410, "Link expired or invalid");
+  const f = await streamDrive(Buffer.from(enc, "base64url").toString());
+  res.setHeader("Content-Type", f.type);
+  res.setHeader("Cache-Control", "private, max-age=300");
+  f.body.pipe(res);
 }));
 
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "application/pdf"];

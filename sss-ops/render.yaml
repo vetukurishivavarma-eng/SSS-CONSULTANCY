@@ -1,9 +1,10 @@
-# Render Blueprint for SSS Ops. In Render: New > Blueprint, set Blueprint path to sss-ops/render.yaml.
+# Render Blueprint for SSS Ops (free plan). In Render: New > Blueprint, Blueprint path sss-ops/render.yaml.
+# DATABASE_URL: an external Postgres (e.g. Neon free). Tables go in schema DB_SCHEMA so a database can be shared.
 services:
   - type: web
     name: sss-ops-api
     runtime: node
-    plan: starter
+    plan: free
     region: singapore
     rootDir: sss-ops/api
     buildCommand: npm ci && npm run build
@@ -11,33 +12,15 @@ services:
     healthCheckPath: /health
     envVars:
       - { key: NODE_VERSION, value: "22" }
-      - key: DATABASE_URL
-        fromDatabase: { name: sss-ops-db, property: connectionString }
+      - { key: DATABASE_URL, sync: false }
+      - { key: DB_SCHEMA, value: ops }
       - { key: JWT_SECRET, generateValue: true }
       - { key: JWT_REFRESH_SECRET, generateValue: true }
       - { key: JOB_SECRET, generateValue: true }
       - { key: ENCRYPTION_KEY, sync: false }
       - { key: PUBLIC_API_URL, sync: false }
-      - { key: S3_ENDPOINT, sync: false }
-      - { key: S3_REGION, value: auto }
-      - { key: S3_BUCKET, sync: false }
-      - { key: S3_ACCESS_KEY_ID, sync: false }
-      - { key: S3_SECRET_ACCESS_KEY, sync: false }
-  - type: cron
-    name: sss-ops-reminders
-    runtime: node
-    plan: starter
-    region: singapore
-    rootDir: sss-ops/api
-    schedule: "17 3 * * *"
-    buildCommand: "true"
-    startCommand: 'curl -fsS -X POST -H "x-job-secret: $JOB_SECRET" "http://$API_URL/jobs/reminders"'
-    envVars:
-      - key: JOB_SECRET
-        fromService: { type: web, name: sss-ops-api, envVarKey: JOB_SECRET }
-      - key: API_URL
-        fromService: { type: web, name: sss-ops-api, property: hostport }
-databases:
-  - name: sss-ops-db
-    plan: basic-256mb
-    region: singapore
+      - { key: STORAGE_DRIVER, value: gdrive }
+      - { key: GOOGLE_CLIENT_ID, sync: false }
+      - { key: GOOGLE_CLIENT_SECRET, sync: false }
+      - { key: GOOGLE_REFRESH_TOKEN, sync: false }
+      - { key: GDRIVE_FOLDER_ID, sync: false }
