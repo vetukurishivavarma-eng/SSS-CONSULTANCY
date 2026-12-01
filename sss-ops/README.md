@@ -5,15 +5,15 @@ Internal app for Sahasra Siva Sai Consultancy Pvt Ltd. `api/`: Express + Prisma 
 ## API locally
 1. `cd api && cp .env.example .env`. Set `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET` (32+ chars each),
    and `ENCRYPTION_KEY` (`openssl rand -base64 32`). Keep it safe: losing it makes PAN/Aadhaar/bank fields unreadable.
-2. S3 storage (photos, receipts, documents): set `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`
-   (Cloudflare R2, Backblaze B2 or AWS S3; leave `S3_ENDPOINT` empty for AWS).
+2. Storage: `STORAGE_DRIVER=gdrive` + `GOOGLE_CLIENT_ID/SECRET/REFRESH_TOKEN` (OAuth, `drive` scope) and `GDRIVE_FOLDER_ID`,
+   or `s3` + `S3_ENDPOINT/BUCKET/ACCESS_KEY_ID/SECRET_ACCESS_KEY` (R2, B2, AWS).
 3. `npm ci && npx prisma migrate dev && npm run db:seed && npm run dev` → http://localhost:4000/health
 4. Seed logins: director@ / engineer@ / accounts@example.com, password `ChangeMe@123` (or `SEED_PASSWORD`). Change them.
 5. `npm test` runs the Vitest suites.
 
 ## Deploy API (Render)
-Render → New → Blueprint → this repo, Blueprint path `sss-ops/render.yaml`. Fill `ENCRYPTION_KEY`, `PUBLIC_API_URL`
-and the S3 vars. The cron service calls `/jobs/reminders` daily for push reminders.
+Live: https://sss-ops-api-9w1u.onrender.com (free plan, Blueprint `sss-ops/render.yaml`). Set `DATABASE_URL` (e.g. Neon) and
+the Google vars on the service's Environment page. Optional daily push: POST `/jobs/reminders` with header `x-job-secret`.
 
 ## App
 1. `cd app && npm ci`. Set `expo.extra.apiUrl` in `app.json` to your API URL (it can also be changed in the app's Settings).
