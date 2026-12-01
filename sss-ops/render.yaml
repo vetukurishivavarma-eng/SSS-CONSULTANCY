@@ -31,12 +31,12 @@ services:
     rootDir: sss-ops/api
     schedule: "17 3 * * *"
     buildCommand: "true"
-    startCommand: 'curl -fsS -X POST -H "x-job-secret: $JOB_SECRET" "https://$API_URL/jobs/reminders"'
+    startCommand: 'curl -fsS -X POST -H "x-job-secret: $JOB_SECRET" "http://$API_URL/jobs/reminders"'
     envVars:
       - key: JOB_SECRET
         fromService: { type: web, name: sss-ops-api, envVarKey: JOB_SECRET }
       - key: API_URL
-        fromService: { type: web, name: sss-ops-api, property: host }
+        fromService: { type: web, name: sss-ops-api, property: hostport }
 databases:
   - name: sss-ops-db
     plan: basic-256mb
