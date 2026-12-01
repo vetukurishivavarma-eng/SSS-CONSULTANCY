@@ -16,9 +16,9 @@ Live: https://sss-ops-api-9w1u.onrender.com (free plan, Blueprint `sss-ops/rende
 the Google vars on the service's Environment page. Optional daily push: POST `/jobs/reminders` with header `x-job-secret`.
 
 ## App
-1. `cd app && npm ci`. Set `expo.extra.apiUrl` in `app.json` to your API URL (it can also be changed in the app's Settings).
-2. `npx expo start` for development (needs a development build for camera/SQLite: `npx expo run:android`).
-3. APK: `npm i -g eas-cli && eas login && eas init`, then `eas build -p android --profile preview`.
-   EAS prints a download link for the `.apk`; install it on Android phones.
-4. Server push needs FCM credentials in EAS (`eas credentials`). Compliance reminders (7/3/1 days) also run as local
-   notifications on Director/Accounts phones without it.
+1. `cd app && npm ci`. `expo.extra.apiUrl` in `app.json` is the API URL (also editable in the app's Settings).
+2. APK: `eas build -p android --profile preview` (Expo account), or locally with Android SDK + keystore:
+   `SSS_KEYSTORE=... SSS_KEYSTORE_PASSWORD=... sh scripts/build-apk.sh`. Keep the keystore: updates must be signed with it.
+3. Over-the-air updates (JS/UI changes, no reinstall): `sh scripts/publish-update.sh`, then commit `api/updates` and push.
+   The API serves it at `/updates/manifest`; phones fetch it on next open. Native changes: bump `version`, build a new APK.
+4. Compliance reminders (7/3/1 days) run as local notifications; server push needs FCM credentials.

@@ -28,7 +28,8 @@
       "blockedPermissions": [
         "RECORD_AUDIO",
         "ACCESS_BACKGROUND_LOCATION"
-      ]
+      ],
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -63,6 +64,18 @@
     "scheme": "sssops",
     "extra": {
       "apiUrl": "https://sss-ops-api-9w1u.onrender.com"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://sss-ops-api-9w1u.onrender.com/updates/manifest",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 3000,
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
     }
   }
 }

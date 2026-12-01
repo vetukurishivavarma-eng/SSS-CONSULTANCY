@@ -16,6 +16,7 @@ import compliance from "./routes/compliance.js";
 import { documents, files, share } from "./routes/documents.js";
 import dashboard from "./routes/dashboard.js";
 import jobs from "./routes/jobs.js";
+import updates from "./routes/updates.js";
 import { allow } from "./lib/auth.js";
 import { ah, page, pageQuery, paginate } from "./lib/http.js";
 
@@ -34,6 +35,7 @@ export function createApp() {
   app.use("/auth", auth);
   app.use(share);
   app.use(jobs);
+  app.use(updates);
 
   app.use(requireAuth);
   app.use(dashboard, billing, poItems, ledgerSummary, files);
