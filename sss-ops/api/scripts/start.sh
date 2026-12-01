@@ -5,4 +5,5 @@ if [ -n "$DB_SCHEMA" ]; then
   export DATABASE_URL
 fi
 npx prisma migrate deploy
+if [ -n "$SEED_PASSWORD" ]; then npx tsx prisma/seed.ts || echo "seed skipped"; fi
 exec node dist/index.js
