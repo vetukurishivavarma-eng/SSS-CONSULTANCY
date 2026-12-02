@@ -22,7 +22,7 @@
   Publish: `cd sss-ops/app && sh scripts/publish-update.sh`, commit `sss-ops/api/updates`, push. runtimeVersion = app version (1.0.0).
 
 ## APK 1.0.0 BUILT (2026-12-02, Windows laptop)
-- Downloads/sss-ops-1.0.0.apk (com.sahasrasivasai.ops, vc1, arm64-v8a + armeabi-v7a, 56 MB), shared with client.
+- APK on GitHub release ops-v1.0.0 (56 MB) + Downloads/sss-ops-1.0.0-small.apk (29 MB, compressed native libs, same key/vc1).
 - NEW release key made locally (no earlier key existed on this machine; no APK had been installed): C:/Users/Shiva/sss-ops-keystore
   (sss-ops.keystore + env.txt with password, alias sss-ops). NOT in git. BACK IT UP: every future APK must use it.
 - Rebuild: `set -a; . ~/sss-ops-keystore/env.txt; set +a; cd sss-ops/app && sh scripts/build-apk.sh` (1 worker, phone ABIs only:
