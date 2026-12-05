@@ -35,7 +35,7 @@ export function Select({ label, value, options, onChange, error }: { label: stri
   return (
     <View>
       <Menu visible={open} onDismiss={() => setOpen(false)} anchor={
-        <TouchableRipple onPress={() => setOpen(true)} style={{ minHeight: TAP, borderWidth: 1, borderColor: error ? colors.error : colors.outline, borderRadius: 8, paddingHorizontal: 14, justifyContent: "center" }}>
+        <TouchableRipple onPress={() => setOpen(true)} style={{ minHeight: TAP, borderWidth: 1, borderColor: error ? colors.error : colors.outline, borderRadius: 4, paddingHorizontal: 14, justifyContent: "center" }}>
           <View><Text variant="labelSmall" style={{ color: colors.onSurfaceVariant }}>{label}</Text><Text variant="bodyLarge">{current ?? "—"}</Text></View>
         </TouchableRipple>}>
         {options.map((o) => <Menu.Item key={o.value} title={o.label} onPress={() => { onChange(o.value); setOpen(false); }} style={{ minHeight: TAP }} />)}
@@ -47,7 +47,7 @@ export function Select({ label, value, options, onChange, error }: { label: stri
 
 export function DateField({ label, value, onChange, error }: { label: string; value: any; onChange: (v: string | null) => void; error?: string }) {
   const v = value ? String(value).slice(0, 10) : "";
-  const bad = v && !/^\d{4}-\d{2}-\d{2}$/.test(v);
+  const bad = !!v && !/^\d{4}-\d{2}-\d{2}$/.test(v);
   return (
     <View>
       <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>

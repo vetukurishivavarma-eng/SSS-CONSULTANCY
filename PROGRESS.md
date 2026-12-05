@@ -31,6 +31,15 @@
 - Updates from now on = OTA (scripts/publish-update.sh, commit sss-ops/api/updates, push). New APK only for native changes
   (new native module/permission/Expo SDK) -> bump app.json version + versionCode (runtimeVersion follows version).
 
+## 2026-12-05: UI redesign + logo, APK 1.0.1 (vc2)
+- Root cause of "only one screen": tab bar had a fixed height, so on edge-to-edge Android it sat under the system nav buttons. Fixed in (tabs)/_layout.tsx.
+- New look matches the website: paper #F7F5F0 / navy #14213D / saffron #E8A33D, Space Grotesk headings + Inter body (@expo-google-fonts, JS-only).
+  Shared pieces in components/ui.tsx (Panel, ListRow, Tone pill, SectionHeader, EmptyState). Dashboard hero, quick actions, grouped More, card lists.
+- Paper TextInput labels vanish if bodyLarge uses a custom font -> left on system font (see theme.ts ponytail note).
+- Fixed DateField rendering "" as a stray text node (would error on device).
+- Logo: original track-to-horizon mark, drawn by scripts/make-icons.py (regenerates all icons + assets/logo-512.png).
+- Previewed via Expo web with temporary *.web.ts mocks (deleted); web deps NOT kept. Device test still pending.
+
 ## Later
 - sss-db (website + SSS Ops) EXPIRES 2026-12-31: upgrade on Render or move both to Neon.
 - Server push needs FCM credentials; local 7/3/1-day compliance reminders already work. No cron on free plan.
