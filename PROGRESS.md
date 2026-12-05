@@ -40,6 +40,13 @@
 - Logo: original track-to-horizon mark, drawn by scripts/make-icons.py (regenerates all icons + assets/logo-512.png).
 - Previewed via Expo web with temporary *.web.ts mocks (deleted); web deps NOT kept. Device test still pending.
 
+## 2026-12-05 (later): staff accounts + OTA actually working
+- API /users (director only: list/add/edit role/reset password/deactivate; no self-demote/self-deactivate; deactivated email is reactivated) and /me/password. 38 tests.
+- App: More -> Staff accounts (generic resource "users"), Settings -> Change password. Shipped as OTA 1.0.1 (update bece9451...).
+- OTA had NEVER worked before: (1) sss-ops/.gitignore "android" swallowed updates/*/_expo/static/js/android (now app/android);
+  (2) metadata.json from a Windows export has assets\<hash> paths (server now normalises). Verified manifest + bundle download live.
+- Hierarchy: DIRECTOR > (ACCOUNTS, ENGINEER). Director = everything incl. accounts. Accounts = money + compliance. Engineer = site work, no money figures.
+
 ## Later
 - sss-db (website + SSS Ops) EXPIRES 2026-12-31: upgrade on Render or move both to Neon.
 - Server push needs FCM credentials; local 7/3/1-day compliance reminders already work. No cron on free plan.
