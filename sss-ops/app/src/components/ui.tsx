@@ -1,5 +1,5 @@
-import { type ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
+import { useEffect, useState, type ReactNode } from "react";
+import { Image, Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
 import { ActivityIndicator, Button, Text } from "react-native-paper";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { F, TAP, useAppTheme } from "../lib/theme";
@@ -106,7 +106,23 @@ export function EmptyState({ icon = "check-circle-outline", title, hint }: { ico
   );
 }
 
-export const Loading = () => { const { colors } = useAppTheme(); return <View style={[styles.center, { backgroundColor: colors.background }]}><ActivityIndicator size="large" color={colors.secondary} /></View>; };
+/** Spinner; after 3 s explains the free server is waking up (Render sleeps after 15 min idle, ~1 min to start). */
+export function Loading() {
+  const { colors, x } = useAppTheme();
+  const t = useT();
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { const id = setTimeout(() => setSlow(true), 3000); return () => clearTimeout(id); }, []);
+  return (
+    <View style={[styles.center, { backgroundColor: colors.background, gap: 18 }]}>
+      {slow && <Image source={require("../../assets/logo-512.png")} style={{ width: 72, height: 72, borderRadius: 18 }} />}
+      <ActivityIndicator size="large" color={colors.secondary} />
+      {slow && <View style={{ alignItems: "center", gap: 6, maxWidth: 280 }}>
+        <Text style={{ fontFamily: F.semibold, fontSize: 16, color: x.ink, textAlign: "center" }}>{t("waking")}</Text>
+        <Text style={{ color: x.muted, fontSize: 13, textAlign: "center" }}>{t("wakingHint")}</Text>
+      </View>}
+    </View>
+  );
+}
 export function ErrorView({ error, retry }: { error: unknown; retry?: () => void }) {
   const t = useT();
   const { colors } = useAppTheme();

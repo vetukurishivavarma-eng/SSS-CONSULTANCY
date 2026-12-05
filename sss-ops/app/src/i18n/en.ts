@@ -37,4 +37,5 @@ export default {
   noOverdue: "No overdue approvals", noOverdueHint: "Every authority submission is on time.", nothingDue: "Nothing due soon", nothingDueHint: "GST, TDS and ROC filings are up to date.",
   noReportsToday: "No site reports yet today", noReportsHint: "Tap New site report to file today's progress.", emptyHint: "Tap Add to create the first one.",
   secWork: "Site & projects", secMoney: "Money & compliance", secApp: "App", photosShort: "photos", welcome: "Welcome back", signInHint: "Sign in with the account your director gave you.",
+  waking: "Starting the server…", wakingHint: "The first open after a break can take up to a minute. Please keep the app open.",
 };

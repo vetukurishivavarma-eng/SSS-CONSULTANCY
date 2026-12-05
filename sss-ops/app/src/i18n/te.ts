@@ -37,5 +37,6 @@ const te: Partial<Record<keyof typeof en, string>> = {
   goodMorning: "శుభోదయం", goodAfternoon: "శుభ మధ్యాహ్నం", goodEvening: "శుభ సాయంత్రం",
   noOverdue: "గడువు దాటిన అనుమతులు లేవు", nothingDue: "త్వరలో గడువులు లేవు", noReportsToday: "ఈరోజు ఇంకా సైట్ నివేదికలు లేవు",
   secWork: "సైట్ & ప్రాజెక్టులు", secMoney: "డబ్బు & కంప్లయన్స్", secApp: "యాప్", photosShort: "ఫోటోలు", welcome: "స్వాగతం",
+  waking: "సర్వర్ ప్రారంభమవుతోంది…", wakingHint: "కొంత విరామం తర్వాత మొదటిసారి తెరిచినప్పుడు ఒక నిమిషం పట్టవచ్చు. దయచేసి యాప్‌ను తెరిచి ఉంచండి.",
 };
 export default te;
