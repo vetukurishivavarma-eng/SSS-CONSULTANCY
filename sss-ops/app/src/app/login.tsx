@@ -29,7 +29,7 @@ export default function Login() {
       <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
         <View style={{ backgroundColor: x.hero, paddingTop: insets.top + 40, paddingHorizontal: 24, paddingBottom: 72, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-            <Image source={require("../../assets/logo-512.png")} style={{ width: 60, height: 60, borderRadius: 16, borderWidth: 1, borderColor: "rgba(247,245,240,0.18)" }} />
+            <Image source={require("../../assets/logo-512.png")} style={{ width: 64, height: 64, borderRadius: 32 }} />
             <Pressable onPress={() => router.push("/settings")} hitSlop={12} style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: "rgba(247,245,240,0.12)", alignItems: "center", justifyContent: "center" }}>
               <MaterialCommunityIcons name="cog-outline" size={22} color={x.heroText} />
             </Pressable>

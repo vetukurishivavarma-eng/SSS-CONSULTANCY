@@ -3,7 +3,8 @@
 # Commit and push; when Render redeploys the API, phones download it on next app open.
 set -e
 cd "$(dirname "$0")/.."
-RV=$(node -p "require('./app.json').expo.version")
+# runtimeVersion is pinned in app.json so several APK versions share one update channel
+RV=$(node -p "const e=require('./app.json').expo; typeof e.runtimeVersion==='string' ? e.runtimeVersion : e.version")
 TS=$(node -p "Date.now()")
 OUT=../api/updates/$RV/$TS
 npx expo export --platform android --output-dir "$OUT"

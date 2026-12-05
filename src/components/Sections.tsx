@@ -151,7 +151,7 @@ export function Contact() {
           <p className="font-semibold text-[var(--fg)]">{site.name}</p>
           <p>{a.street}</p>
           <p>{a.city} {a.postal}, {a.region}</p>
-          {site.phone && <p><a href={`tel:${site.phone}`} className="underline">{site.phone}</a></p>}
+          {site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="underline">{site.phone}</a></p>}
           {site.email && <p><a href={`mailto:${site.email}`} className="underline">{site.email}</a></p>}
         </address>
       </div>

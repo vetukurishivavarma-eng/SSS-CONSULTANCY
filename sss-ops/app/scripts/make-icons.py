@@ -1,69 +1,62 @@
-"""Draws the SSS Ops logo (a railway track running to the horizon) and writes every app icon.
-Original mark, drawn in code so it can be regenerated: python scripts/make-icons.py
+"""Builds every app/website icon from the company's round SSS logo (assets/brand/sss-logo-source.jpg).
+Run: python sss-ops/app/scripts/make-icons.py   (writes app assets + website public/ and src/app/icon.png)
 """
 from pathlib import Path
-from PIL import Image, ImageDraw
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
-NAVY, SAFFRON, PAPER = (20, 33, 61, 255), (232, 163, 61, 255), (247, 245, 240, 255)
-OUT = Path(__file__).resolve().parent.parent / "assets"
-SS = 4  # supersample for smooth edges
-
-
-def mark(size, rail=PAPER, sleeper=SAFFRON, sun=SAFFRON, scale=1.0):
-    """Transparent square with the track mark; scale shrinks it toward the centre (adaptive-icon safe zone)."""
-    S = size * SS
-    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    c = S / 2
-
-    def P(x, y):  # unit coords (0..1) -> pixels, scaled about the centre
-        return (c + (x - 0.5) * S * scale, c + (y - 0.5) * S * scale)
-
-    vx, vy = 0.5, 0.14          # vanishing point
-    bottom, top = 0.84, 0.27    # where the drawn track starts/ends
-    half_b = 0.24               # half gauge at the bottom
-
-    def gauge(y):  # half gauge shrinks linearly toward the vanishing point
-        return half_b * (y - vy) / (bottom - vy)
-
-    # "signal" sun on the horizon
-    r = 0.085
-    d.ellipse([*P(vx - r, vy + 0.03 - r), *P(vx + r, vy + 0.03 + r)], fill=sun)
-
-    # sleepers, spaced in perspective (equal steps in 1/depth)
-    n = 6
-    tfar = (top - vy) / (bottom - vy)
-    for k in range(n):
-        t = tfar ** (k / (n - 1))  # geometric spacing: reads as depth without bunching
-        y = vy + t * (bottom - vy)
-        g = gauge(y) * 1.32
-        h = 0.042 * t
-        d.rounded_rectangle([*P(vx - g, y - h / 2), *P(vx + g, y + h / 2)], radius=h * S * scale / 2, fill=sleeper)
-
-    # rails: tapered quads from the bottom to the top of the drawn track
-    for side in (-1, 1):
-        wb, wt = 0.055, 0.022
-        xb, xt = vx + side * gauge(bottom), vx + side * gauge(top)
-        d.polygon([P(xb - wb / 2, bottom + 0.02), P(xb + wb / 2, bottom + 0.02), P(xt + wt / 2, top), P(xt - wt / 2, top)], fill=rail)
-    return im.resize((size, size), Image.LANCZOS)
+APP = Path(__file__).resolve().parent.parent
+ROOT = APP.parent.parent
+SRC = APP / "assets" / "brand" / "sss-logo-source.jpg"
+WHITE = (255, 255, 255, 255)
 
 
-def on(bg, size, radius=0.0, **kw):
-    S = size * SS
-    base = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(base).rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * radius), fill=bg)
-    base = base.resize((size, size), Image.LANCZOS)
-    base.alpha_composite(mark(size, **kw))
-    return base
+def disc():
+    """Crop the logo to its outer ring, clean the JPEG-grey background to white, transparent outside the ring."""
+    im = Image.open(SRC).convert("RGB")
+    a = np.asarray(im).astype(int)
+    ink = (a.min(axis=2) < 170)                      # blue/red strokes
+    ys, xs = np.where(ink)
+    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+    r = max(xs.max() - xs.min(), ys.max() - ys.min()) / 2 + 4
+    im = im.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r)))
+    a = np.asarray(im).astype(int)
+    a[a.min(axis=2) > 200] = 255                     # paper/jpeg noise -> pure white
+    im = Image.fromarray(a.astype(np.uint8)).convert("RGBA")
+    S = im.width
+    mask = Image.new("L", (S * 4, S * 4), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, S * 4 - 1, S * 4 - 1], fill=255)
+    im.putalpha(mask.resize((S, S), Image.LANCZOS))
+    return im
+
+
+def placed(logo, size, scale, bg=None):
+    canvas = Image.new("RGBA", (size, size), bg or (0, 0, 0, 0))
+    s = int(size * scale)
+    canvas.alpha_composite(logo.resize((s, s), Image.LANCZOS), ((size - s) // 2, (size - s) // 2))
+    return canvas
+
+
+def mono(logo):
+    """White silhouette of the strokes (Android themed icons)."""
+    a = np.asarray(logo).astype(int)
+    ink = (a[:, :, :3].min(axis=2) < 170) & (a[:, :, 3] > 0)
+    out = np.zeros_like(a); out[ink] = [255, 255, 255, 255]
+    return Image.fromarray(out.astype(np.uint8)).filter(ImageFilter.SMOOTH)
 
 
 if __name__ == "__main__":
-    on(NAVY, 1024).save(OUT / "icon.png")                                     # store / legacy icon (OS rounds it)
-    mark(1024, scale=0.72).save(OUT / "android-icon-foreground.png")          # adaptive: keep inside the 66% safe zone
-    Image.new("RGBA", (1024, 1024), NAVY).save(OUT / "android-icon-background.png")
-    white = (255, 255, 255, 255)
-    mark(1024, rail=white, sleeper=white, sun=white, scale=0.72).save(OUT / "android-icon-monochrome.png")
-    mark(1024, scale=0.8).save(OUT / "splash-icon.png")
-    on(NAVY, 196, radius=0.22).save(OUT / "favicon.png")
-    on(NAVY, 512, radius=0.22).save(OUT / "logo-512.png")                     # for WhatsApp / docs
-    print("icons written to", OUT)
+    logo = disc()
+    A = APP / "assets"
+    placed(logo, 1024, 0.86, WHITE).save(A / "icon.png")                 # legacy/store icon, OS masks it
+    placed(logo, 1024, 0.64).save(A / "android-icon-foreground.png")     # adaptive: inside the 66% safe zone
+    Image.new("RGBA", (1024, 1024), WHITE).save(A / "android-icon-background.png")
+    placed(mono(logo), 1024, 0.64).save(A / "android-icon-monochrome.png")
+    placed(logo, 1024, 0.7).save(A / "splash-icon.png")
+    placed(logo, 196, 1.0).save(A / "favicon.png")
+    placed(logo, 512, 1.0).save(A / "logo-512.png")                      # in-app (login, loading)
+    (ROOT / "public").mkdir(exist_ok=True)
+    placed(logo, 512, 1.0).save(ROOT / "public" / "logo.png")            # website header
+    placed(logo, 512, 0.92, WHITE).save(ROOT / "src" / "app" / "icon.png")   # Next.js favicon convention
+    placed(logo, 180, 0.9, WHITE).convert("RGB").save(ROOT / "src" / "app" / "apple-icon.png")
+    print("icons written")

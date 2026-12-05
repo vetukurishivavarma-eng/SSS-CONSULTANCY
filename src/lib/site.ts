@@ -5,12 +5,13 @@ export const site = {
   description:
     "Visakhapatnam-based railway and infrastructure engineering consultancy: approvals, private sidings, track, OHE, signalling and PMC.",
   address: {
-    street: "4-69, Gudlavanipalem, Sagar Nagar",
+    street: "Flat No. 404, Ramsai Apartment, Pedawaltair",
     city: "Visakhapatnam",
     region: "Andhra Pradesh",
-    postal: "530045",
+    postal: "530017",
     country: "IN",
   },
-  phone: process.env.PUBLIC_PHONE ?? "",
-  email: process.env.PUBLIC_EMAIL ?? "",
+  // From the company visiting card. Only the office number: the card's second number is personal, keep it off the site.
+  phone: process.env.PUBLIC_PHONE || "+91 63004 28604",
+  email: process.env.PUBLIC_EMAIL || "sahasrashivasaic@gmail.com",
 };
