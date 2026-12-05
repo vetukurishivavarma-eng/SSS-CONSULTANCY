@@ -24,6 +24,7 @@ const groups: [TKey, Item[]][] = [
     ["compliance", "calendar-check-outline", "/r/compliance", ["ACCOUNTS"]],
   ]],
   ["secApp", [
+    ["users", "account-key-outline", "/r/users", []],
     ["auditLog", "history", "/audit", []],
     ["settings", "cog-outline", "/settings", ["ENGINEER", "ACCOUNTS"]],
   ]],

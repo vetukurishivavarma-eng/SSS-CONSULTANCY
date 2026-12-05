@@ -120,6 +120,17 @@ export const resources: Record<string, Resource> = {
     badge: (r) => (r.doneOn ? { text: "COMPLETED", tone: "ok" } : r.overdue ? { text: "overdue", tone: "bad" } : r.daysLeft <= 7 ? { text: "PENDING", tone: "warn" } : null),
     actions: [{ label: "markDone", path: (id) => `/compliance/${id}/done`, roles: ["ACCOUNTS"], show: (r) => !r.doneOn }],
   },
+  users: {
+    path: "/users", title: "users", read: [], write: [],
+    fields: [
+      { name: "name", label: "name", type: "text", required: true },
+      { name: "email", label: "email", type: "text", keyboard: "email-address", required: true },
+      { name: "role", label: "role", type: "select", options: ["DIRECTOR", "ACCOUNTS", "ENGINEER"], required: true },
+      { name: "password", label: "password", type: "secret", required: true },
+    ],
+    primary: (r) => r.name, secondary: (r) => r.email,
+    badge: (r) => ({ text: r.role, tone: r.role === "DIRECTOR" ? "warn" : r.role === "ACCOUNTS" ? "ok" : "info" }),
+  },
   documents: {
     path: "/documents", title: "documents", read: ["ENGINEER", "ACCOUNTS"], write: ["ENGINEER", "ACCOUNTS"],
     fields: [

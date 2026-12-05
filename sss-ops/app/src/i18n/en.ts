@@ -32,6 +32,7 @@ export default {
   GSTR1: "GSTR-1", GSTR3B: "GSTR-3B", TDS: "TDS", ROC: "ROC", UDYAM: "Udyam", BANK: "Bank", NONE: "Once", MONTHLY: "Monthly", QUARTERLY: "Quarterly", YEARLY: "Yearly",
   DIRECTOR: "Director", ENGINEER: "Engineer", ACCOUNTS: "Accounts",
   reminderTitle: "Compliance due in {{n}} day(s)",
+  users: "Staff accounts", role: "Role", changePassword: "Change password", currentPassword: "Current password", newPassword: "New password (min 8)", passwordChanged: "Password changed",
   goodMorning: "Good morning", goodAfternoon: "Good afternoon", goodEvening: "Good evening",
   noOverdue: "No overdue approvals", noOverdueHint: "Every authority submission is on time.", nothingDue: "Nothing due soon", nothingDueHint: "GST, TDS and ROC filings are up to date.",
   noReportsToday: "No site reports yet today", noReportsHint: "Tap New site report to file today's progress.", emptyHint: "Tap Add to create the first one.",

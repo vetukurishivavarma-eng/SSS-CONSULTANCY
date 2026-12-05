@@ -42,7 +42,7 @@ export function ResourceForm({ res, id, defaults = {} }: { res: string; id: stri
   const visible = r.fields.filter((f) => (!f.showIf || f.showIf(v)) && (isNew || !f.createOnly));
   const submit = () => {
     const e: Record<string, string> = {};
-    for (const f of visible) if (f.required && (v[f.name] == null || v[f.name] === "")) e[f.name] = t("required");
+    for (const f of visible) if (f.required && !(f.type === "secret" && !isNew) && (v[f.name] == null || v[f.name] === "")) e[f.name] = t("required");
     const rule = r.validate?.(v);
     if (rule) for (const [k, m] of Object.entries(rule)) e[k] = t(m);
     setErrors(e);

@@ -13,7 +13,7 @@ import { EmptyState, ErrorView, ListRow, Loading, Panel, type IconName } from ".
 const ICONS: Record<string, IconName> = {
   quotations: "file-document-edit-outline", projects: "railroad-light", approvals: "stamper", vendors: "storefront-outline",
   purchaseOrders: "truck-delivery-outline", expenses: "receipt-text-outline", ledger: "swap-vertical", promoters: "account-tie-outline",
-  compliance: "calendar-check-outline", documents: "file-lock-outline",
+  compliance: "calendar-check-outline", documents: "file-lock-outline", users: "account-key-outline",
 };
 
 export function ResourceList({ res, params = {}, header }: { res: string; params?: Record<string, string>; header?: React.ReactElement }) {

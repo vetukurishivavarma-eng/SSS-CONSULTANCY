@@ -17,6 +17,7 @@ import { documents, files, share } from "./routes/documents.js";
 import dashboard from "./routes/dashboard.js";
 import jobs from "./routes/jobs.js";
 import updates from "./routes/updates.js";
+import users, { changePassword } from "./routes/users.js";
 import { allow } from "./lib/auth.js";
 import { ah, page, pageQuery, paginate } from "./lib/http.js";
 
@@ -38,7 +39,7 @@ export function createApp() {
   app.use(updates);
 
   app.use(requireAuth);
-  app.use(dashboard, billing, poItems, ledgerSummary, files);
+  app.use(dashboard, billing, poItems, ledgerSummary, files, changePassword);
   app.get("/audit", allow(), ah(async (req, res) => {
     const q = pageQuery.parse(req.query);
     const where = typeof req.query.entity === "string" ? { entity: req.query.entity } : {};
@@ -56,6 +57,7 @@ export function createApp() {
   app.use("/promoters", promoters);
   app.use("/compliance", compliance);
   app.use("/documents", documents);
+  app.use("/users", users);
   app.use(errorHandler);
   return app;
 }
