@@ -47,6 +47,9 @@
   (2) metadata.json from a Windows export has assets\<hash> paths (server now normalises). Verified manifest + bundle download live.
 - Hierarchy: DIRECTOR > (ACCOUNTS, ENGINEER). Director = everything incl. accounts. Accounts = money + compliance. Engineer = site work, no money figures.
 
+- OTA CONFIRMED ON DEVICE 2026-12-05: user received updates; top UpdateBanner (expo-updates useUpdates: % then "tap to restart") and
+  "Starting the server..." Loading screen shipped. Server logs every check as "[ota] rv=... -> manifest/noUpdate" (Render app logs).
+
 ## Later
 - sss-db (website + SSS Ops) EXPIRES 2026-12-31: upgrade on Render or move both to Neon.
 - Server push needs FCM credentials; local 7/3/1-day compliance reminders already work. No cron on free plan.
