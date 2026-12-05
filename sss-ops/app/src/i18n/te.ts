@@ -34,6 +34,7 @@ const te: Partial<Record<keyof typeof en, string>> = {
   DIRECTOR: "డైరెక్టర్", ENGINEER: "ఇంజనీర్", ACCOUNTS: "అకౌంట్స్",
   reminderTitle: "{{n}} రోజుల్లో గడువు",
   users: "సిబ్బంది ఖాతాలు", role: "పాత్ర", changePassword: "పాస్‌వర్డ్ మార్చు", passwordChanged: "పాస్‌వర్డ్ మార్చబడింది",
+  enquiries: "వెబ్‌సైట్ విచారణలు", inbox: "ఇన్‌బాక్స్", archived: "ఆర్కైవ్", new: "కొత్తది", archive: "ఆర్కైవ్ చేయి", call: "కాల్", newEnquiries: "కొత్త వెబ్‌సైట్ విచారణలు",
   goodMorning: "శుభోదయం", goodAfternoon: "శుభ మధ్యాహ్నం", goodEvening: "శుభ సాయంత్రం",
   noOverdue: "గడువు దాటిన అనుమతులు లేవు", nothingDue: "త్వరలో గడువులు లేవు", noReportsToday: "ఈరోజు ఇంకా సైట్ నివేదికలు లేవు",
   secWork: "సైట్ & ప్రాజెక్టులు", secMoney: "డబ్బు & కంప్లయన్స్", secApp: "యాప్", photosShort: "ఫోటోలు", welcome: "స్వాగతం",

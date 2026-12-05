@@ -13,7 +13,7 @@ import { EmptyState, ErrorView, ListRow, Loading, Panel, type IconName } from ".
 const ICONS: Record<string, IconName> = {
   quotations: "file-document-edit-outline", projects: "railroad-light", approvals: "stamper", vendors: "storefront-outline",
   purchaseOrders: "truck-delivery-outline", expenses: "receipt-text-outline", ledger: "swap-vertical", promoters: "account-tie-outline",
-  compliance: "calendar-check-outline", documents: "file-lock-outline", users: "account-key-outline",
+  compliance: "calendar-check-outline", documents: "file-lock-outline", users: "account-key-outline", enquiries: "message-text-outline",
 };
 
 export function ResourceList({ res, params = {}, header }: { res: string; params?: Record<string, string>; header?: React.ReactElement }) {
@@ -32,7 +32,7 @@ export function ResourceList({ res, params = {}, header }: { res: string; params
   const items = query.data?.pages.flatMap((p) => p.items) ?? [];
   const open = (id: string) => router.push((r.detail ? r.detail(id) : `/r/${res}/${id}`) as any);
   const create = () => router.push((r.create ?? `/r/${res}/new?${new URLSearchParams(params)}`) as any);
-  const writable = can(...r.write);
+  const writable = can(...r.write) && !r.readOnly;
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <FlatList

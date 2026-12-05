@@ -10,7 +10,7 @@ export type Badge = { text: string; tone: "ok" | "warn" | "bad" | "info" };
 export type Resource = { path: string; title: TKey; read: Role[]; write: Role[]; fields: Field[];
   primary: (r: any) => string; secondary: (r: any) => string; badge?: (r: any) => Badge | null; amount?: (r: any) => string;
   actions?: Action[]; validate?: (v: Record<string, any>) => Record<string, TKey> | null; detail?: (id: string) => string; create?: string;
-  normalize?: (v: Record<string, any>) => Record<string, any>; filterParam?: string };
+  normalize?: (v: Record<string, any>) => Record<string, any>; filterParam?: string; readOnly?: boolean };
 
 const tone = (s: string): Badge["tone"] => (["AWARDED", "APPROVED", "DELIVERED", "COMPLETED"].includes(s) ? "ok" : ["LOST", "REJECTED", "CANCELLED"].includes(s) ? "bad" : ["NEGOTIATING", "UNDER_REVIEW", "PARTIAL", "PENDING", "SUBMITTED"].includes(s) ? "warn" : "info");
 const promoterRule = (v: Record<string, any>) => {
@@ -119,6 +119,11 @@ export const resources: Record<string, Resource> = {
     primary: (r) => r.title, secondary: (r) => `${date(r.dueDate)}${r.doneOn ? " · ✓" : ` · ${r.daysLeft}d`}`,
     badge: (r) => (r.doneOn ? { text: "COMPLETED", tone: "ok" } : r.overdue ? { text: "overdue", tone: "bad" } : r.daysLeft <= 7 ? { text: "PENDING", tone: "warn" } : null),
     actions: [{ label: "markDone", path: (id) => `/compliance/${id}/done`, roles: ["ACCOUNTS"], show: (r) => !r.doneOn }],
+  },
+  enquiries: {
+    path: "/enquiries", title: "enquiries", read: ["ACCOUNTS"], write: ["ACCOUNTS"], readOnly: true, fields: [],
+    primary: (r) => (r.company ? `${r.name} · ${r.company}` : r.name), secondary: (r) => `${date(r.createdAt)} · ${String(r.message).slice(0, 80)}`,
+    badge: (r) => (r.read ? null : { text: "new", tone: "warn" }), detail: (id) => `/enquiry/${id}`,
   },
   users: {
     path: "/users", title: "users", read: [], write: [],

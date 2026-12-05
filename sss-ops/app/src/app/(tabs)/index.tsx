@@ -31,6 +31,7 @@ export default function Dashboard() {
   const insets = useSafeAreaInsets();
   const { user, can } = useAuth();
   const q = useQuery({ queryKey: ["dashboard"], queryFn: () => api("/dashboard") });
+  const enq = useQuery({ queryKey: ["enquiryUnread"], enabled: can("ACCOUNTS"), queryFn: () => api<{ unread: number }>("/enquiries/unread-count") });
   const comp = useQuery({ queryKey: ["compliance", "upcoming"], enabled: can("ACCOUNTS"), queryFn: () => api<any[]>("/compliance/alerts/upcoming") });
   useEffect(() => { if (comp.data) scheduleComplianceReminders(comp.data); }, [comp.data]);
   if (q.isLoading) return <Loading />;
@@ -48,7 +49,7 @@ export default function Dashboard() {
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={{ paddingBottom: 32 }}
-      refreshControl={<RefreshControl progressViewOffset={insets.top} refreshing={q.isRefetching} onRefresh={() => { q.refetch(); comp.refetch(); }} />}>
+      refreshControl={<RefreshControl progressViewOffset={insets.top} refreshing={q.isRefetching} onRefresh={() => { q.refetch(); comp.refetch(); enq.refetch(); }} />}>
       {/* Hero */}
       <View style={{ backgroundColor: x.hero, paddingTop: insets.top + 18, paddingHorizontal: 20, paddingBottom: d.pipeline ? 76 : 28, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
         <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -91,6 +92,12 @@ export default function Dashboard() {
           {quick.filter((q) => q[3]).slice(0, 4).map(([i, l, href]) => <Quick key={href} icon={i} label={l} onPress={() => router.push(href as any)} />)}
         </View></Panel>
 
+        {!!enq.data?.unread && (
+          <Panel onPress={() => router.push("/r/enquiries")}>
+            <ListRow icon="message-text-outline" tone="accent" title={`${enq.data.unread} ${t("newEnquiries")}`} subtitle={t("enquiries")} onPress={() => router.push("/r/enquiries")}
+              right={<MaterialCommunityIcons name="chevron-right" size={22} color={x.muted} />} />
+          </Panel>
+        )}
         {d.pendingExpenses > 0 && can() && (
           <Panel onPress={() => router.push("/r/expenses?status=PENDING")}>
             <ListRow icon="receipt-text-clock-outline" tone="warn" title={t("pendingExpenses")} subtitle={`${d.pendingExpenses} · ${t("approve")} / ${t("reject")}`} onPress={() => router.push("/r/expenses?status=PENDING")}

@@ -18,6 +18,7 @@ const groups: [TKey, Item[]][] = [
     ["documents", "folder-lock-outline", "/r/documents", ["ENGINEER", "ACCOUNTS"]],
   ]],
   ["secMoney", [
+    ["enquiries", "message-text-outline", "/r/enquiries", ["ACCOUNTS"]],
     ["quotations", "file-document-edit-outline", "/r/quotations", ["ACCOUNTS"]],
     ["ledger", "book-open-variant", "/ledger-summary", ["ACCOUNTS"]],
     ["promoters", "account-tie-outline", "/r/promoters", ["ACCOUNTS"]],

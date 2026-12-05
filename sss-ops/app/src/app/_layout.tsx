@@ -49,6 +49,7 @@ function Gate() {
       <Stack.Screen name="ledger-summary" options={{ title: t("ledger") }} />
       <Stack.Screen name="settings" options={{ title: t("settings") }} />
       <Stack.Screen name="audit" options={{ title: t("auditLog") }} />
+      <Stack.Screen name="enquiry/[id]" options={{ title: t("enquiries") }} />
     </Stack>
   );
 }
