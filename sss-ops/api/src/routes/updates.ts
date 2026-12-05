@@ -78,7 +78,7 @@ r.get("/updates/manifest", ah(async (req, res) => {
   }
   const { boundary, body } = multipart(parts);
   res.setHeader("content-type", `multipart/mixed; boundary=${boundary}`);
-  res.send(body);
+  res.send(Buffer.from(body)); // Buffer: Express would otherwise append "; charset=utf-8" after the boundary
 }));
 
 r.get("/updates/assets", ah(async (req, res) => {
