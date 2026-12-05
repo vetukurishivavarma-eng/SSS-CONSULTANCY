@@ -1,3 +1,4 @@
+import { WhatsAppButton } from "./WhatsAppButton";
 import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "./Reveal";
@@ -154,6 +155,7 @@ export function Contact() {
           {site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="underline">{site.phone}</a></p>}
           {site.email && <p><a href={`mailto:${site.email}`} className="underline">{site.email}</a></p>}
         </address>
+        <div className="mt-6"><WhatsAppButton /></div>
       </div>
       <ContactForm />
     </section>

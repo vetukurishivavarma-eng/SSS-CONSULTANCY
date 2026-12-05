@@ -10,5 +10,6 @@ export function mockPrisma() {
   const p: any = Object.fromEntries(names.map((n) => [n, model()]));
   p.$transaction = vi.fn(async (fn: any) => fn(p));
   p.$queryRaw = vi.fn().mockResolvedValue([1]);
+  p.$queryRawUnsafe = vi.fn().mockResolvedValue([]);
   return p;
 }

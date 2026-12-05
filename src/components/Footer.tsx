@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { WhatsAppFloat } from "./WhatsAppButton";
 
 export function Footer() {
   return (
@@ -7,6 +8,7 @@ export function Footer() {
         <p>© {new Date().getFullYear()} {site.name}</p>
         <p>{site.address.city}, {site.address.region}</p>
       </div>
+      <WhatsAppFloat />
     </footer>
   );
 }

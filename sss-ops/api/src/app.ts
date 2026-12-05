@@ -18,6 +18,7 @@ import dashboard from "./routes/dashboard.js";
 import jobs from "./routes/jobs.js";
 import updates from "./routes/updates.js";
 import users, { changePassword } from "./routes/users.js";
+import enquiries from "./routes/enquiries.js";
 import { allow } from "./lib/auth.js";
 import { ah, page, pageQuery, paginate } from "./lib/http.js";
 
@@ -58,6 +59,7 @@ export function createApp() {
   app.use("/compliance", compliance);
   app.use("/documents", documents);
   app.use("/users", users);
+  app.use("/enquiries", enquiries);
   app.use(errorHandler);
   return app;
 }

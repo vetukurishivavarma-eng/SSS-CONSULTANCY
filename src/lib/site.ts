@@ -15,3 +15,7 @@ export const site = {
   phone: process.env.PUBLIC_PHONE || "+91 63004 28604",
   email: process.env.PUBLIC_EMAIL || "sahasrashivasaic@gmail.com",
 };
+
+/** wa.me link to the office number with a ready-to-send first message. */
+export const whatsappUrl = (text = "Hello Sahasra Siva Sai Consultancy, I would like to enquire about your services.") =>
+  `https://wa.me/${site.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
