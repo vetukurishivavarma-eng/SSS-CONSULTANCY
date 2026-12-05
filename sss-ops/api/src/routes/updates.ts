@@ -20,7 +20,8 @@ export async function latestUpdateDir(runtimeVersion: string) {
   return ok[0] ? path.join(base, ok[0]) : null;
 }
 
-async function asset(dir: string, rel: string, ext: string | null, runtimeVersion: string, isLaunch: boolean) {
+async function asset(dir: string, relRaw: string, ext: string | null, runtimeVersion: string, isLaunch: boolean) {
+  const rel = relRaw.replace(/\\/g, "/"); // updates exported on Windows list paths as assets\<hash>
   const buf = await fs.readFile(path.join(dir, rel));
   const update = path.basename(dir);
   return {

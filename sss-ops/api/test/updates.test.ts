@@ -16,7 +16,7 @@ describe("self-hosted OTA updates", () => {
     fs.mkdirSync(path.join(d, "assets"), { recursive: true });
     fs.writeFileSync(path.join(d, "_expo/static/js/android/entry-abc.hbc"), "bundle");
     fs.writeFileSync(path.join(d, "assets/icon1"), "png");
-    fs.writeFileSync(path.join(d, "metadata.json"), JSON.stringify({ version: 0, bundler: "metro", fileMetadata: { android: { bundle: "_expo/static/js/android/entry-abc.hbc", assets: [{ path: "assets/icon1", ext: "png" }] } } }));
+    fs.writeFileSync(path.join(d, "metadata.json"), JSON.stringify({ version: 0, bundler: "metro", fileMetadata: { android: { bundle: "_expo/static/js/android/entry-abc.hbc", assets: [{ path: "assets\\icon1", ext: "png" }] } } }));
     fs.writeFileSync(path.join(d, "expoConfig.json"), JSON.stringify({ name: "SSS Ops" }));
   });
   afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));
