@@ -2,6 +2,6 @@ node_modules
 dist
 .env
 .expo
-android
-ios
+app/android
+app/ios
 *.apk
