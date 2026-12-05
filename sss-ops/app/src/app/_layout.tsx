@@ -17,6 +17,7 @@ import { loadTheme } from "../lib/theme";
 import { loadLang, useT } from "../i18n";
 import { startAutoSync } from "../lib/sync";
 import { Loading } from "../components/ui";
+import { UpdateBanner } from "../components/UpdateBanner";
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 30_000 } } });
 
@@ -58,6 +59,7 @@ function Themed() {
     <PaperProvider theme={theme}>
       <StatusBar style={theme.dark ? "light" : "dark"} />
       <AuthProvider><Gate /></AuthProvider>
+      <UpdateBanner />
     </PaperProvider>
   );
 }
