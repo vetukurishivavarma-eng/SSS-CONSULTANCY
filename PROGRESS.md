@@ -50,6 +50,13 @@
 - OTA CONFIRMED ON DEVICE 2026-12-05: user received updates; top UpdateBanner (expo-updates useUpdates: % then "tap to restart") and
   "Starting the server..." Loading screen shipped. Server logs every check as "[ota] rv=... -> manifest/noUpdate" (Render app logs).
 
+## 2026-12-05 (evening): logo, enquiries, WhatsApp
+- Logo = company round SSS logo (sss-ops/app/assets/brand/sss-logo-source.jpg); make-icons.py builds app + website icons from it.
+- Website contact from visiting card: office address, +91 63004 28604, sahasrashivasaic@gmail.com. The card's SECOND number is personal: never use it.
+- Website: Enquire on WhatsApp (contact + floating), wa.me/916300428604.
+- Enquiries saved in public.enquiries; no email alert (RESEND_API_KEY/OWNER_EMAIL unset). SSS Ops now has Website enquiries (director+accounts).
+- APK 1.0.2/vc3 released (ops-v1.0.2), runtimeVersion PINNED to "1.0.1" so OTA reaches 1.0.1 and 1.0.2.
+
 ## Later
 - sss-db (website + SSS Ops) EXPIRES 2026-12-31: upgrade on Render or move both to Neon.
 - Server push needs FCM credentials; local 7/3/1-day compliance reminders already work. No cron on free plan.
