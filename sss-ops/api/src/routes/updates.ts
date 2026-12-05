@@ -76,6 +76,8 @@ r.get("/updates/manifest", ah(async (req, res) => {
       ? [{ name: "directive", body: { type: "noUpdateAvailable" } }]
       : [{ name: "manifest", body: manifest }, { name: "extensions", body: { assetRequestHeaders: {} } }];
   }
+  // One line per phone check, visible in Render app logs (free plan has no request logs).
+  console.log(`[ota] rv=${runtimeVersion} platform=${platform} proto=${protocol} current=${hdr(req, "expo-current-update-id") || "-"} embedded=${hdr(req, "expo-embedded-update-id") || "-"} -> ${parts[0].name === "manifest" ? `manifest ${(parts[0].body as any).id}` : "noUpdate"}`);
   const { boundary, body } = multipart(parts);
   res.setHeader("content-type", `multipart/mixed; boundary=${boundary}`);
   res.send(Buffer.from(body)); // Buffer: Express would otherwise append "; charset=utf-8" after the boundary
@@ -88,6 +90,7 @@ r.get("/updates/assets", ah(async (req, res) => {
   const file = path.resolve(dir, rel);
   if (!file.startsWith(dir + path.sep)) throw new HttpError(400, "Bad asset path");
   const buf = await fs.readFile(file).catch(() => null);
+  if (rel.includes("_expo/static/js")) console.log(`[ota] bundle download rv=${runtimeVersion} update=${update} ok=${!!buf}`);
   if (!buf) throw new HttpError(404, "Asset not found");
   const ext = path.extname(file).slice(1);
   res.setHeader("content-type", rel.includes("_expo/static/js") ? "application/javascript" : MIME[ext] ?? "application/octet-stream");
