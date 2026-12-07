@@ -57,6 +57,14 @@
 - Enquiries saved in public.enquiries; no email alert (RESEND_API_KEY/OWNER_EMAIL unset). SSS Ops now has Website enquiries (director+accounts).
 - APK 1.0.2/vc3 released (ops-v1.0.2), runtimeVersion PINNED to "1.0.1" so OTA reaches 1.0.1 and 1.0.2.
 
+## 2026-12-07: blank screen after sign-out fixed (OTA, confirmed on device)
+- Cause: on sign-out the tab screens rendered once more with user = null and crashed on `user!.role` -> no error boundary -> blank app.
+- Fix (_layout.tsx): app screens inside `Stack.Protected guard={!!user}`, login inside `guard={!user}`, settings open to both
+  (the login screen's settings button used to bounce back to login). Role text null-safe on Dashboard/More.
+- Root `ErrorBoundary` export: any render crash shows "Something went wrong" with Try again / Restart app / Sign out, never a blank screen.
+- OTA missed when the free server is asleep: the launch check gives up after 3 s, wake-up takes ~30-60 s (no "[ota]" log line at all).
+  UpdateBanner now re-checks 20 s, 60 s, 2 min after open and on every return to the app. Shipped as OTA 1.0.1/1796627010519.
+
 ## Later
 - sss-db (website + SSS Ops) EXPIRES 2026-12-31: upgrade on Render or move both to Neon.
 - Server push needs FCM credentials; local 7/3/1-day compliance reminders already work. No cron on free plan.
