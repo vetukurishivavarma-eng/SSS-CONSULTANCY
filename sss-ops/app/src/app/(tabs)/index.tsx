@@ -63,7 +63,7 @@ export default function Dashboard() {
         </View>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8, marginTop: 12 }}>
           <View style={{ backgroundColor: x.saffron, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999 }}>
-            <Text style={{ color: "#14213D", fontSize: 12, fontFamily: F.semibold }}>{t(user!.role)}</Text>
+            <Text style={{ color: "#14213D", fontSize: 12, fontFamily: F.semibold }}>{user ? t(user.role) : ""}</Text>
           </View>
           <Text style={{ color: x.heroMuted, fontSize: 12 }}>Sahasra Siva Sai Consultancy</Text>
         </View>

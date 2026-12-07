@@ -46,7 +46,7 @@ export default function More() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: F.head, fontSize: 18, color: x.heroText }}>{user?.name}</Text>
-            <Text style={{ color: x.heroMuted, fontSize: 13 }} numberOfLines={1}>{t(user!.role)}</Text>
+            <Text style={{ color: x.heroMuted, fontSize: 13 }} numberOfLines={1}>{user ? t(user.role) : ""}</Text>
           </View>
         </View>
       </Panel>
